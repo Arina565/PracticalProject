@@ -22,6 +22,10 @@ class Quiz(models.Model):
         verbose_name_plural = "Тесты"
         ordering = ['-created_at']
 
-    def publish(self):
+    def publish(self) -> None:
         self.published_at = timezone.now()
         self.save(update_fields=['published_at'])
+
+    def unpublish(self) -> None:
+        self.published_at = None
+        self.save(update_fields=["published_at"])
